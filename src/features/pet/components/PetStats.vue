@@ -4,47 +4,55 @@
 
 <template>
   <div class="container">
-    <div class="col">
-      <h1>PetStats</h1>
-    </div>
-  </div>
+    <h1 id="petStatsTitle">PetStats</h1>
 
-  <div class="container">
-    <div class="col">
-      <select>
-        <option selected>neutral</option>
-        <option>blink</option>
-        <option>down</option>
-        <option>sad</option>
-        <option>shocked</option>
-        <option>sleep</option>
-      </select>
-    </div>
+    <select id="moodSelect">
+      <option selected>neutral</option>
+      <option>blink</option>
+      <option>down</option>
+      <option>sad</option>
+      <option>shocked</option>
+      <option>sleep</option>
+    </select>
 
-    <div class="col">
-      <button>Apply</button>
-    </div>
-  </div>
+    <button id="applyMoodBtn">Apply</button>
 
-  <div class="container">
-    <div class="col">
-      <button>Shed Less</button>
-    </div>
-    <div class="col">
-      <button>Shed More</button>
-    </div>
+    <button id="shedLessBtn">Shed Less</button>
+    <button id="shedMoreBtn">Shed More</button>
   </div>
 </template>
 
 <style scoped>
 .container {
-  display: flex;
-  flex-direction: row;
-  gap: 1rem;
-  flex-wrap: nowrap;
+  display: grid;
+  gap: 10px 10px;
+  grid-template-columns: repeat(3, 100px);
+  grid-template-rows: repeat(3, 50px);
+  grid-template-areas:
+    "title title title"
+    "mood mood applyMood"
+    "shedLess shedMore .";
+  align-items: center;
+  border: 1px solid black;
 }
 
-.col {
-  flex: 1 1 auto;
+#petStatsTitle {
+  grid-area: title;
+}
+
+#moodSelect {
+  grid-area: mood;
+}
+
+#applyMoodBtn {
+  grid-area: applyMood;
+}
+
+#shedLessBtn {
+  grid-area: shedLess;
+}
+
+#shedMoreBtn {
+  grid-area: shedMore;
 }
 </style>
