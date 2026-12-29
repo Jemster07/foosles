@@ -7,20 +7,18 @@ import { computed, watch } from 'vue';
 const petStore = usePetStore();
 const clockStore = useClockStore();
 
+const { currentSprite, currentPosition, shedPositions, assetsLoaded, cnt, loadKey, pendingLoadKey } = storeToRefs(petStore);
+const { parseSprites, getShedSprites, updateSpritePosition, updateShedPositions, syncShedPositions } = petStore;
+
 const filePath = '/spriteSheet.json'; // Will be moved to the SettingsStore object
 const gridMin = -3; // Will be moved to the SettingsStore object
 const gridMax = 3; // Will be moved to the SettingsStore object
 
-const loadKey = 'neutral'; // Will be determined by the PetStats component
-const shedLevel = 3; // Will be determined by the PetStats component
-
-const { currentSprite, currentPosition, shedPositions, assetsLoaded, cnt } = storeToRefs(petStore);
-const { parseSprites, getShedSprites, updateSpritePosition, updateShedPositions } = petStore;
-
-const shedSprites = computed(() => getShedSprites(shedLevel));
+const shedSprites = computed(() => getShedSprites());
 
 const shedItems = computed(() => {
   return shedSprites.value.map((sprite, index) => ({
+    id: `shed-${index}`,
     sprite,
     position: shedPositions.value[index] ?? 0
   }));
@@ -35,11 +33,12 @@ const gridRange = computed(() => {
 });
 
 const initSprites = async () => {
-  await parseSprites(filePath, loadKey);
+  await parseSprites(filePath);
 
   assetsLoaded.value = true;
-  updateSpritePosition(loadKey, gridMin, gridMax);
-  updateShedPositions(shedLevel, gridMin, gridMax);
+  syncShedPositions(gridMin, gridMax);
+  updateSpritePosition(gridMin, gridMax);
+  updateShedPositions(gridMin, gridMax);
 }
 initSprites();
 
@@ -47,8 +46,14 @@ watch(
   () => clockStore.currentTime,
   () => {
     if (!assetsLoaded.value) return;
-    updateSpritePosition(loadKey, gridMin, gridMax);
-    updateShedPositions(shedLevel, gridMin, gridMax);
+
+    if (pendingLoadKey.value !== null) {
+      loadKey.value = pendingLoadKey.value;
+      pendingLoadKey.value = null;
+    }
+
+    updateSpritePosition(gridMin, gridMax);
+    updateShedPositions(gridMin, gridMax);
   }
 );
 </script>
@@ -62,7 +67,7 @@ watch(
       <div v-for="pos in gridRange" :key="pos" class="grid">
         <pre v-show="currentPosition === pos" class="sprite-display">{{ currentSprite }}</pre>
 
-        <template v-for="(shed, index) in shedItems" :key="index">
+        <template v-for="shed in shedItems" :key="shed.id">
           <pre v-show="shed.position === pos" class="sprite-display">{{ shed.sprite }}</pre>
         </template>
       </div>
@@ -93,7 +98,7 @@ watch(
 .grid {
   padding: 5px 0px;
   text-align: center;
-  /* border: 1px solid green; */
+  border: 1px solid green;
 }
 
 .sprite-display {
