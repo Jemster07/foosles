@@ -3,56 +3,56 @@
 </script>
 
 <template>
-  <div class="container">
-    <h1 id="petStatsTitle">PetStats</h1>
+  <div class="stat-container">
+    <div class="flex-container">
+      <div class="flex-item">
+        <h1 style="margin: 0;">PetStats</h1>
+      </div>
+    </div>
 
-    <select id="moodSelect">
-      <option selected>neutral</option>
-      <option>blink</option>
-      <option>down</option>
-      <option>sad</option>
-      <option>shocked</option>
-      <option>sleep</option>
-    </select>
+    <div class="flex-container">
+      <div class="flex-item">
+        <select>
+          <option selected>neutral</option>
+          <option>blink</option>
+          <option>down</option>
+          <option>sad</option>
+          <option>shocked</option>
+          <option>sleep</option>
+        </select>
+      </div>
+      <div class="flex-item">
+        <button>Apply</button>
+      </div>
+    </div>
 
-    <button id="applyMoodBtn">Apply</button>
-
-    <button id="shedLessBtn">Shed Less</button>
-    <button id="shedMoreBtn">Shed More</button>
+    <div class="flex-container">
+      <div class="flex-item">
+        <button>Shed Less</button>
+      </div>
+      <div class="flex-item">
+        <button>Shed More</button>
+      </div>
+    </div>
   </div>
 </template>
 
 <style scoped>
-.container {
-  display: grid;
-  gap: 10px 10px;
-  grid-template-columns: repeat(3, 100px);
-  grid-template-rows: repeat(3, 50px);
-  grid-template-areas:
-    "title title title"
-    "mood mood applyMood"
-    "shedLess shedMore .";
-  align-items: center;
-  border: 1px solid black;
-}
+  .stat-container {
+    display: block;
+    border: 1px solid red;
+    width: 490px;
+    /* The width will be determined in the SettingsStore object and imported here */
+  }
 
-#petStatsTitle {
-  grid-area: title;
-}
+  .flex-container {
+    display: flex;
+    flex-flow: row wrap;
+    border: 1px solid blue;
+    width: max-content;
+  }
 
-#moodSelect {
-  grid-area: mood;
-}
-
-#applyMoodBtn {
-  grid-area: applyMood;
-}
-
-#shedLessBtn {
-  grid-area: shedLess;
-}
-
-#shedMoreBtn {
-  grid-area: shedMore;
-}
+  .flex-item {
+    flex: 0 1 auto;
+  }
 </style>
