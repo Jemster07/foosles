@@ -2,10 +2,7 @@
 
 > A virtual pet game where players manage their Foosle's unpredictable needs through cause-and-effect care mechanics.
 
-[![Framework: Vue 3](https://shields.io)](https://vuejs.org)
-[![Language: TypeScript](https://shields.io)](https://typescriptlang.org)
-[![Style: Tailwind CSS](https://shields.io)](https://tailwindcss.com)
-[![Build Tool: Vite](https://shields.io)](https://vite.dev)
+[Framework: Vue 3](https://vuejs.org) | [Language: TypeScript](https://typescriptlang.org) | [Style: Tailwind CSS](https://tailwindcss.com) | [Build Tool: Vite](https://vite.dev)
 
 ---
 
@@ -45,7 +42,7 @@ Instead of guessing, your Foosle's animations indicate its current state. Care o
 - [x] Create clock animation
 - [x] Build sprite positioning system
 - [x] Drive sprite animations from random number generator system
-- [ ] Build UI interaction buttons
+- [x] Build UI interaction buttons
 - [ ] Use `cnt` variable to determine duration of user's current session
 - [ ] Design custom Windows 98 nostalgia theming with Tailwind CSS
 
