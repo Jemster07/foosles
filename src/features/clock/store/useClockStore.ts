@@ -8,8 +8,8 @@ export const useClockStore = defineStore('clock', () => {
     currentTime.value = new Date();
   };
 
-    updateTime();
-    const timer = window.setInterval(updateTime, 1000);
+  updateTime();
+  const timer = window.setInterval(updateTime, 1000);
 
   onUnmounted(() => {
     if (timer)

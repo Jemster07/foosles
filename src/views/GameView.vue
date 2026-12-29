@@ -5,9 +5,9 @@ import PetStats from '@/features/pet/components/PetStats.vue';
 </script>
 
 <template>
-    <div>
-        <AnalogueClock />
-        <PetSprites />
-        <PetStats />
-    </div>
+  <div>
+    <AnalogueClock />
+    <PetSprites />
+    <PetStats />
+  </div>
 </template>
