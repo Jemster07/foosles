@@ -55,7 +55,7 @@ watch(
 
 <template>
   <div class="sprite-container">
-    <h1 style="margin: 0;">PetSprites</h1>
+    <h1>PetSprites</h1>
 
     <!-- The gridRange value will be moved to the SettingsStore object -->
     <div class="sprite-area" :style="{ 'gridTemplateColumns': `repeat(${gridRange.length}, 70px)` }">

@@ -4,7 +4,7 @@ import { useClockStore } from '@/features/clock/store/useClockStore';
 
 const clockStore = useClockStore();
 
-const clockScale = '200px'; // Will be moved to the SettingsStore object
+const clockScale = '160px'; // Will be moved to the SettingsStore object
 
 const prevSeconds = ref<number | null>(null);
 const prevMinutes = ref<number | null>(null);
@@ -83,7 +83,7 @@ const getTickStyle = (t: number) => ({
 
 <template>
   <div class="clock-container">
-    <h1 style="margin: 0;">AnalogueClock</h1>
+    <h1>AnalogueClock</h1>
 
     <div class="bounding-box" :style="{ '--clock-max-size': clockScale }">
       <div class="clock-widget">
@@ -189,7 +189,7 @@ const getTickStyle = (t: number) => ({
   justify-content: center;
   font-family: 'Arial', sans-serif;
   font-weight: bold;
-  font-size: 7cqi;
+  font-size: 9cqi;
   line-height: 1;
   color: #333;
   transform-origin: center center;

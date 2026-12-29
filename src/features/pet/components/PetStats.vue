@@ -6,7 +6,7 @@
   <div class="stat-container">
     <div class="flex-container">
       <div class="flex-item">
-        <h1 style="margin: 0;">PetStats</h1>
+        <h1>PetStats</h1>
       </div>
     </div>
 
