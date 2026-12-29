@@ -16,10 +16,13 @@ export const usePetStore = defineStore('pet', () => {
 
   const currentSprite = ref<string>('');
   const spriteDict = ref<NestedSpriteDict>({});
+  const spriteDictKeys = ref<string[]>([]);
   const spriteKeys = ref<string[]>([]);
 
   const shedGroup = ref<AnimationFrames>();
   const shedKeys = ref<string[]>();
+
+  const excludeDictKeys= new Set(['shed']);
 
   const queueLoadKey = (nextKey: string) => {
     pendingLoadKey.value = nextKey;
@@ -33,6 +36,8 @@ export const usePetStore = defineStore('pet', () => {
 
       if (parsedData) {
         spriteDict.value = parsedData;
+        spriteDictKeys.value = Object.keys(parsedData).filter((item) => !excludeDictKeys.has(item));
+
         const spriteGroup = parsedData[loadKey.value];
 
         if (spriteGroup) {
@@ -202,6 +207,7 @@ export const usePetStore = defineStore('pet', () => {
     assetsLoaded,
     cnt,
     currentSprite,
+    spriteDictKeys,
     currentPosition,
     shedPositions,
     shedLevel,

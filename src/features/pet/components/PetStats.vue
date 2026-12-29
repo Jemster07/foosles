@@ -5,7 +5,7 @@ import { ref, watch } from 'vue';
 
 const petStore = usePetStore();
 
-const { cnt, shedLevel } = storeToRefs(petStore);
+const { cnt, shedLevel, spriteDictKeys } = storeToRefs(petStore);
 const { adjustShedLevel } = petStore;
 
 const gridMin = -3; // Will be moved to the SettingsStore object
@@ -64,12 +64,9 @@ const changeState = async () => {
     <form class="flex-container" @submit.prevent="changeState">
       <div class="flex-item">
         <select id="stateSelect" v-model="selectedState">
-          <option value="neutral">neutral</option>
-          <option value="blink">blink</option>
-          <option value="down">down</option>
-          <option value="sad">sad</option>
-          <option value="shocked">shocked</option>
-          <option value="sleep">sleep</option>
+          <option v-for="state in spriteDictKeys" :key="state" :value="state">
+            {{ state }}
+          </option>
         </select>
       </div>
       <div class="flex-item">
